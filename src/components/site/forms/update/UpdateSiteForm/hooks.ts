@@ -17,7 +17,7 @@ import { handleUpdateSite } from "./utils"
 // Types
 import * as AppTypes from "@/context/App/types"
 import type MapView from "@arcgis/core/views/MapView"
-import type { ClickEvent } from "@arcgis/core/views/input/types"
+import type { ImmediateClickEvent } from "@arcgis/core/views/input/types"
 
 /**
 * Returns update site form methods, cancel button onClick handler, and form submit function
@@ -182,13 +182,16 @@ const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, s
       const textGraphicsLayer = new GraphicsLayer({ id: "textGraphicsLayer" })
       view.map?.addMany([pointGraphicsLayer, textGraphicsLayer])
 
-      clickHandle = view.on("click", async (e: ClickEvent) => {
+      const onClick = async (evt: CustomEvent<ImmediateClickEvent>) => {
+        const e = evt.detail
         const mappoint = e.mapPoint
         if(mappoint.longitude == null || mappoint.latitude == null) return
 
         setValue("xCoordinate", mappoint.longitude, { shouldValidate: true, shouldDirty: true })
         setValue("yCoordinate", mappoint.latitude, { shouldValidate: true, shouldDirty: true })
-      })
+      }
+      mapEl.addEventListener("arcgisViewImmediateClick", onClick)
+      clickHandle = { remove: () => mapEl.removeEventListener("arcgisViewImmediateClick", onClick) }
 
       view.when(() => {
         setState(prevState => ({ ...prevState, view, isLoaded: true }))

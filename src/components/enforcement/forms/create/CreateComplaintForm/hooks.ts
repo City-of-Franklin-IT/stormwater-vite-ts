@@ -19,7 +19,7 @@ import { handleCreateComplaint } from "./utils"
 // Types
 import * as AppTypes from "@/context/App/types"
 import type MapView from "@arcgis/core/views/MapView"
-import type { ClickEvent } from "@arcgis/core/views/input/types"
+import type { ImmediateClickEvent } from "@arcgis/core/views/input/types"
 
 export enum ConcernEnum {
   AssistanceRequest = "Assistance Request",
@@ -189,13 +189,16 @@ const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, s
       const pointGraphicsLayer = new GraphicsLayer({ id: "pointGraphicsLayer" })
       view.map?.add(pointGraphicsLayer)
 
-      clickHandle = view.on("click", (e: ClickEvent) => {
+      const onClick = (evt: CustomEvent<ImmediateClickEvent>) => {
+        const e = evt.detail
         const mappoint = e.mapPoint
         if(mappoint.longitude == null || mappoint.latitude == null) return
 
         setValue("xCoordinate", mappoint.longitude, { shouldValidate: true, shouldDirty: true })
         setValue("yCoordinate", mappoint.latitude, { shouldValidate: true, shouldDirty: true })
-      })
+      }
+      mapEl.addEventListener("arcgisViewImmediateClick", onClick)
+      clickHandle = { remove: () => mapEl.removeEventListener("arcgisViewImmediateClick", onClick) }
 
       view.when(() => {
         setState(prevState => ({ ...prevState, view, isLoaded: true }))

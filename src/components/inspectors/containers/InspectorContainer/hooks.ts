@@ -20,7 +20,7 @@ import { savedPopup, errorPopup } from "@/utils/Toast/Toast"
 import * as AppTypes from "@/context/App/types"
 import { MapHitInterface } from "@/components/sites/containers/SitesContainer/hooks"
 import type MapView from "@arcgis/core/views/MapView"
-import type { ClickEvent } from "@arcgis/core/views/input/types"
+import type { ImmediateClickEvent } from "@arcgis/core/views/input/types"
 import type { ViewHit } from "@arcgis/core/views/types"
 
 /**
@@ -176,7 +176,8 @@ const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, s
       const textGraphicsLayer = new GraphicsLayer({ id: "textGraphicsLayer", minScale: 20000 })
       view.map?.addMany([pointGraphicsLayer, textGraphicsLayer])
 
-      clickHandle = view.on("click", async (e: ClickEvent) => {
+      const onClick = async (evt: CustomEvent<ImmediateClickEvent>) => {
+        const e = evt.detail
         const results = (await view.hitTest(e)).results as ViewHit[]
 
         const siteHit = mapHitTest(results)
@@ -185,7 +186,9 @@ const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, s
           const hit = siteHit as MapHitInterface
           navigate(`/site/${ hit.graphic.attributes.uuid }`)
         }
-      })
+      }
+      mapEl.addEventListener("arcgisViewImmediateClick", onClick)
+      clickHandle = { remove: () => mapEl.removeEventListener("arcgisViewImmediateClick", onClick) }
 
       view.when(() => {
         setState(prevState => ({ ...prevState, view, isLoaded: true }))

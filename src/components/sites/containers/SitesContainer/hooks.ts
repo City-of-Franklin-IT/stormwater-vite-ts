@@ -14,7 +14,7 @@ import type MapView from "@arcgis/core/views/MapView"
 import type { ViewHit } from "@arcgis/core/views/types"
 import * as AppTypes from "@/context/App/types"
 import Multipoint from "@arcgis/core/geometry/Multipoint"
-import { ClickEvent } from "@arcgis/core/views/input/types"
+import { ImmediateClickEvent } from "@arcgis/core/views/input/types"
 
 export interface MapHitInterface {
   graphic: {
@@ -134,7 +134,8 @@ const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, s
       const textGraphicsLayer = new GraphicsLayer({ id: "textGraphicsLayer", minScale: 20000 })
       view.map?.addMany([pointGraphicsLayer, textGraphicsLayer])
 
-      clickHandle = view.on("click", async (e: ClickEvent) => {
+      const onClick = async (evt: CustomEvent<ImmediateClickEvent>) => {
+        const e = evt.detail
         const results = (await view.hitTest(e)).results as ViewHit[]
 
         const siteHit = mapHitTest(results)
@@ -143,7 +144,9 @@ const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, s
           const hit = siteHit as MapHitInterface
           navigate(`/site/${ hit.graphic.attributes.uuid }`)
         }
-      })
+      }
+      mapEl.addEventListener("arcgisViewImmediateClick", onClick)
+      clickHandle = { remove: () => mapEl.removeEventListener("arcgisViewImmediateClick", onClick) }
 
       view.when(() => {
         setState(prevState => ({ ...prevState, view, isLoaded: true }))

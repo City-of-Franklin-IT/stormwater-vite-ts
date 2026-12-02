@@ -17,3 +17,11 @@ global.ResizeObserver = vi.fn().mockImplementation(() => ({
   unobserve: vi.fn(),
   disconnect: vi.fn(),
 }))
+
+// Mock ArcGIS web-component registrations (they need a real browser)
+vi.mock("@arcgis/map-components/components/arcgis-map", () => ({}))
+vi.mock("@arcgis/map-components/components/arcgis-search", () => ({}))
+vi.mock("@arcgis/map-components/components/arcgis-home", () => ({}))
+vi.mock("@arcgis/map-components/components/arcgis-zoom", () => ({}))
+vi.mock("@arcgis/map-components/components/arcgis-expand", () => ({}))
+vi.mock("@arcgis/map-components/components/arcgis-basemap-gallery", () => ({}))

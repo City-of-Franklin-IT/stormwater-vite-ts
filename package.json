@@ -11,8 +11,8 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@arcgis/core": "^5.1.24",
-    "@arcgis/map-components": "^5.1.24",
+    "@arcgis/core": "5.2.9",
+    "@arcgis/map-components": "5.2.9",
     "@azure/msal-react": "^3.0.29",
     "@mobiscroll/react": "npm:@mobiscroll/react-next@^5.32.0",
     "@tanstack/react-query": "^5.90.18",
