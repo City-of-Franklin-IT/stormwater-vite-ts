@@ -5,14 +5,14 @@ import path from 'path'
 export default defineConfig({
     resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@components': path.resolve(__dirname, './src/components'),
-      '@config': path.resolve(__dirname, './src/config'),
-      '@helpers': path.resolve(__dirname, './src/helpers'),
-      '@pages': path.resolve(__dirname, './src/pages'),
-      '@utils': path.resolve(__dirname, './src/utils'),
-      '@assets': path.resolve(__dirname, './src/assets'),
-      '@test': path.resolve(__dirname, './src/test')
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@config': path.resolve(import.meta.dirname, './src/config'),
+      '@helpers': path.resolve(import.meta.dirname, './src/helpers'),
+      '@pages': path.resolve(import.meta.dirname, './src/pages'),
+      '@utils': path.resolve(import.meta.dirname, './src/utils'),
+      '@assets': path.resolve(import.meta.dirname, './src/assets'),
+      '@test': path.resolve(import.meta.dirname, './src/test')
     },
   },
   test: {

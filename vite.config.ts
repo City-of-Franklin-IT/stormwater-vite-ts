@@ -1,16 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
-import { fileURLToPath } from 'url'
-import tsconfigPaths from "vite-tsconfig-paths"
 import tailwindcss from '@tailwindcss/vite'
 import autoprefixer from 'autoprefixer'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
 export default defineConfig({
-  plugins: [tailwindcss(), react(), tsconfigPaths()],
+  plugins: [tailwindcss(), react()],
   base: '/stormwater',
   css: {
     postcss: {
@@ -20,22 +15,25 @@ export default defineConfig({
     },
   },
   resolve: {
+    tsconfigPaths: true,
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@components': path.resolve(__dirname, './src/components'),
-      '@helpers': path.resolve(__dirname, './src/helpers'),
-      '@pages': path.resolve(__dirname, './src/pages'),
-      '@utils': path.resolve(__dirname, './src/utils'),
-      '@assets': path.resolve(__dirname, './src/assets'),
-      '@test': path.resolve(__dirname, './src/test')
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@helpers': path.resolve(import.meta.dirname, './src/helpers'),
+      '@pages': path.resolve(import.meta.dirname, './src/pages'),
+      '@utils': path.resolve(import.meta.dirname, './src/utils'),
+      '@assets': path.resolve(import.meta.dirname, './src/assets'),
+      '@test': path.resolve(import.meta.dirname, './src/test')
     },
   },
   optimizeDeps: {
-    esbuildOptions: {
+    rolldownOptions: {
+      transform: {
         // Node.js global to browser globalThis
         define: {
-            global: 'globalThis'
+          global: 'globalThis'
         }
+      }
     }
   },
   server: {
