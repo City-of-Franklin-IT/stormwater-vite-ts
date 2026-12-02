@@ -17,6 +17,10 @@ declare global {
     "arcgis-basemap-gallery": HTMLElement
   }
 
+  // React 19 removed the global JSX namespace; augment React's instead
+}
+
+declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
       "arcgis-map": React.DetailedHTMLProps<React.HTMLAttributes<HTMLArcgisMapElement>, HTMLArcgisMapElement> & {

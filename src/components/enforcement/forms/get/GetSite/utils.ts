@@ -10,7 +10,7 @@ type CreateFormMapProps = { site: AppTypes.SiteInterface | undefined }
 
 export type CreateFormType = "complaints" | "discharges" | "violations"
 
-export const createFormMap = new Map<CreateFormType, (props: CreateFormMapProps) => JSX.Element>([
+export const createFormMap = new Map<CreateFormType, (props: CreateFormMapProps) => React.JSX.Element>([
   ["complaints", CreateComplaintForm],
   ["discharges", CreateIllicitDischargeForm],
   ["violations", CreateViolationForm]

@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { ReactNode, Reducer, Dispatch } from "react"
+import { ReactNode, Dispatch } from "react"
 
 export type PagesType =
   | "Sites"
@@ -52,7 +52,7 @@ const HeaderReducer = (state: HeaderState, action: HeaderAction) => {
 }
 
 export const HeaderProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<HeaderState,HeaderAction>>(HeaderReducer, initialState)
+  const [state, dispatch] = useReducer(HeaderReducer, initialState)
 
   return (
     <HeaderCtx.Provider value={{ ...state, dispatch }}>

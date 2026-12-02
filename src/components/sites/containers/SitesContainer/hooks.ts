@@ -49,7 +49,7 @@ export const useHandleSitesContainer = (sites: AppTypes.SiteInterface[]) => {
 /**
 * Handles sites map view, extent, and graphics; mapRef points to the declarative <arcgis-map> element
 **/
-export const useSetSitesMapView = (mapRef: React.RefObject<HTMLArcgisMapElement>, sites: AppTypes.SiteInterface[]) => {
+export const useSetSitesMapView = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, sites: AppTypes.SiteInterface[]) => {
   const [state, setState] = useState<{ view: MapView | null, isLoaded: boolean }>({ view: null, isLoaded: false })
 
   useMapViewReady(mapRef, setState)
@@ -117,7 +117,7 @@ export const useHandleBtns = <T extends FilterableCtx>(ctx: React.Context<T>) =>
 * Reads the MapView off the declarative <arcgis-map> element once it's ready, wires up
 * the point/text graphics layers, and forwards marker clicks to the site page
 **/
-const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
+const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
   const navigate = useNavigate()
 
   useEffect(() => {

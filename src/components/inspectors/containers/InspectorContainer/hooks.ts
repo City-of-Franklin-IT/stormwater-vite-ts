@@ -36,7 +36,7 @@ export const useHandleInspectorContainer = (sites: AppTypes.SiteInterface[]) => 
 /**
 * Initializes and manages the ArcGIS map view for the inspector page; mapRef points to the declarative <arcgis-map> element
 **/
-export const useSetInspectorMapView = (mapRef: React.RefObject<HTMLArcgisMapElement>, sites: AppTypes.SiteInterface[]) => {
+export const useSetInspectorMapView = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, sites: AppTypes.SiteInterface[]) => {
   const [state, setState] = useState<{ view: MapView | null, isLoaded: boolean }>({ view: null, isLoaded: false })
 
   useMapViewReady(mapRef, setState)
@@ -159,7 +159,7 @@ export const useHandleDeleteBtn = () => {
 * Reads the MapView off the declarative <arcgis-map> element once it's ready, wires up
 * the point/text graphics layers, and forwards marker clicks to the site page
 **/
-const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
+const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
   const navigate = useNavigate()
 
   useEffect(() => {

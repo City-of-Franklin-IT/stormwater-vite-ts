@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { ReactNode, Reducer, Dispatch } from "react"
+import { ReactNode, Dispatch } from "react"
 
 type InspectorTableCtx = {
   dispatch: Dispatch<InspectorTableAction>
@@ -61,7 +61,7 @@ const inspectorTableReducer = (state: InspectorTableState, action: InspectorTabl
 }
 
 export const InspectorTableProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<InspectorTableState, InspectorTableAction>>(inspectorTableReducer, initialState)
+  const [state, dispatch] = useReducer(inspectorTableReducer, initialState)
 
   return (
     <InspectorTableCtx.Provider value={{ ...state, dispatch }}>

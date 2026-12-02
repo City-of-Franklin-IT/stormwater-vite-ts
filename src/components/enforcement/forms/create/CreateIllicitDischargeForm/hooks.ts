@@ -182,7 +182,7 @@ export const useSetInspectorOptions = () => { // Return inspectors and set <sele
 /**
 * Handles illicit discharge map view and graphics; mapRef points to the declarative <arcgis-map> element
 **/
-export const useSetIllicitDischargeMapView = (mapRef: React.RefObject<HTMLArcgisMapElement>) => {
+export const useSetIllicitDischargeMapView = (mapRef: React.RefObject<HTMLArcgisMapElement | null>) => {
   const [state, setState] = useState<{ view: MapView | null, isLoaded: boolean }>({ view: null, isLoaded: false })
 
   useMapViewReady(mapRef, setState)
@@ -254,7 +254,7 @@ const useHandleFormSubmit = () => {
 * Reads the MapView off the declarative <arcgis-map> element once it's ready, wires up the
 * point graphics layer, and sets the form's coordinates from map clicks
 **/
-const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
+const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
   const { setValue } = useFormContext<AppTypes.IllicitDischargeCreateInterface>()
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { ReactNode, Reducer, Dispatch } from "react"
+import { ReactNode, Dispatch } from "react"
 import { BasemapType } from "../sites/context"
 
 export type FormType = 
@@ -110,7 +110,7 @@ const siteReducer = (state: SiteState, action: SiteAction) => {
 }
 
 export const SiteProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<SiteState, SiteAction>>(siteReducer, initialState)
+  const [state, dispatch] = useReducer(siteReducer, initialState)
 
   return (
     <SiteCtx.Provider value={{ ...state, dispatch }}>

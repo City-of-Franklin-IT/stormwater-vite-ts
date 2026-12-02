@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { Reducer, Dispatch } from "react"
+import { Dispatch } from "react"
 
 type ContactsCtx = {
   dispatch: Dispatch<ContactsAction>
@@ -71,7 +71,7 @@ const contactsReducer = (state: ContactsState, action: ContactsAction) => {
 }
 
 export const ContactsProvider = ({ children }: { children: React.ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<ContactsState, ContactsAction>>(contactsReducer, initialState)
+  const [state, dispatch] = useReducer(contactsReducer, initialState)
   
   return (
     <ContactsCtx.Provider value={{ ...state, dispatch }}>

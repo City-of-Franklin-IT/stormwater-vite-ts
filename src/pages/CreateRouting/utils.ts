@@ -11,7 +11,7 @@ export type CreateFormType =
   | "createInspector"
   | "createContact"
 
-export const createFormMap = new Map<CreateFormType, () => JSX.Element>([
+export const createFormMap = new Map<CreateFormType, () => React.JSX.Element>([
   ["createInspector", CreateInspectorForm],
   ["createContact", CreateContactForm],
   ["createSite", CreateSiteForm]

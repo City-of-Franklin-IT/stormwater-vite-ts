@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { ReactNode, Reducer, Dispatch } from "react"
+import { ReactNode, Dispatch } from "react"
 import { FormType } from "../site/context"
 
 type EnforcementCtx = {
@@ -123,7 +123,7 @@ const enforcementReducer = (state: EnforcementState, action: EnforcementAction) 
 }
 
 export const EnforcementProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<EnforcementState, EnforcementAction>>(enforcementReducer, initialState)
+  const [state, dispatch] = useReducer(enforcementReducer, initialState)
 
   return (
     <EnforcementCtx.Provider value={{ ...state, dispatch }}>

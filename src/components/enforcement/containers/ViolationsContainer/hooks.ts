@@ -84,7 +84,7 @@ export const useHandleTableData = (violations: AppTypes.ConstructionViolationInt
   return tableData.data
 }
 
-type UseScrollToFormRefProps = { formRef: React.RefObject<HTMLDivElement>, activeForm: boolean }
+type UseScrollToFormRefProps = { formRef: React.RefObject<HTMLDivElement | null>, activeForm: boolean }
 
 /**
 * Scrolls to form ref when activeForm is true; scrolls to top otherwise

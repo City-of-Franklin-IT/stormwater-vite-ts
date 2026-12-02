@@ -10,7 +10,7 @@ import CreateViolationForm from "@/components/enforcement/forms/create/CreateVio
 
 type CreateFormProps = { site: AppTypes.SiteInterface }
 
-export const createFormMap = new Map<FormType, (props: CreateFormProps) => JSX.Element>([
+export const createFormMap = new Map<FormType, (props: CreateFormProps) => React.JSX.Element>([
   ["createSiteLog", (props: CreateFormProps) => CreateSiteLogForm({ site: props.site })],
   ["createComplaint", (props: CreateFormProps) => CreateComplaintForm({ site: props.site })],
   ["createIllicitDischarge", (props: CreateFormProps) => CreateIllicitDischargeForm({ site: props.site })],

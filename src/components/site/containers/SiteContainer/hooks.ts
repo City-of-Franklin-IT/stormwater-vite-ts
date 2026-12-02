@@ -16,7 +16,7 @@ import type MapView from "@arcgis/core/views/MapView"
 /**
 * Initializes and manages the ArcGIS map view for a single site page; mapRef points to the declarative <arcgis-map> element
 **/
-export const useSetSiteMapView = (mapRef: React.RefObject<HTMLArcgisMapElement>, site: AppTypes.SiteInterface) => {
+export const useSetSiteMapView = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, site: AppTypes.SiteInterface) => {
   const [state, setState] = useState<{ view: MapView | null, isLoaded: boolean }>({ view: null, isLoaded: false })
 
   useMapViewReady(mapRef, setState)
@@ -72,7 +72,7 @@ export const useHandleSiteIssuesCheckbox = () => {
 /**
 * Reads the MapView off the declarative <arcgis-map> element once it's ready and wires up the point/text graphics layers
 **/
-const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
+const useMapViewReady = (mapRef: React.RefObject<HTMLArcgisMapElement | null>, setState: React.Dispatch<React.SetStateAction<{ view: MapView | null, isLoaded: boolean }>>) => {
   useEffect(() => {
     const mapEl = mapRef.current
     if(!mapEl) return

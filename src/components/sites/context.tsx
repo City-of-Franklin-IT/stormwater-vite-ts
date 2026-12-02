@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { ReactNode, Reducer, Dispatch } from "react"
+import { ReactNode, Dispatch } from "react"
 
 export const BasemapMap = new Map<BasemapType, string>([
   ["dark-gray-vector", "Dark Gray"],
@@ -84,7 +84,7 @@ const sitesReducer = (state: SitesState, action: SitesAction) => {
 }
 
 export const SitesProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<SitesState, SitesAction>>(sitesReducer, initialState)
+  const [state, dispatch] = useReducer(sitesReducer, initialState)
 
   return (
     <SitesCtx.Provider value={{ ...state, dispatch }}>

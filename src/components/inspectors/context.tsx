@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react"
 
 // Types
-import { ReactNode, Reducer, Dispatch } from "react"
+import { ReactNode, Dispatch } from "react"
 import { BasemapType } from "../sites/context"
 
 type InspectorCtx = {
@@ -72,7 +72,7 @@ const inspectoReducer = (state: InspectorState, action: InspectorAction) => {
 }
 
 export const InspectorProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer<Reducer<InspectorState, InspectorAction>>(inspectoReducer, initialState)
+  const [state, dispatch] = useReducer(inspectoReducer, initialState)
 
   return (
     <InspectorCtx.Provider value={{ ...state, dispatch }}>

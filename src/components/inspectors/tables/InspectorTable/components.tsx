@@ -36,7 +36,7 @@ export const CreateLogBtn = () => {
   )
 }
 
-export const Form = ({ formRef }: { formRef: React.RefObject<HTMLDivElement> }) => {
+export const Form = ({ formRef }: { formRef: React.RefObject<HTMLDivElement | null> }) => {
   const visible = useHandleForm()
 
   if(!visible) return null
